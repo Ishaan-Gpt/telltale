@@ -1,7 +1,7 @@
 // Forge KVS storage: config, watchlist, complaint chunks per line, analyses, and the exactly-once signal ledger.
 import { kvs, WhereConditions } from '@forge/kvs';
 
-const CHUNK = 400; // complaints per KVS value (values are capped at 240 KiB)
+const CHUNK_BYTES = 200 * 1024; // KVS values are capped at 240 KiB; leave headroom
 export const slug = (id) => String(id).replace(/[^A-Za-z0-9_-]/g, '_');
 
 export const getConfig = async () => (await kvs.get('config')) || {};
@@ -19,11 +19,27 @@ export async function updateLine(id, patch) {
   return lines[i];
 }
 
+/** Split a list into parts whose JSON stays under maxBytes each (KVS values are capped at 240 KiB). */
+export function chunkBySize(list, maxBytes = CHUNK_BYTES) {
+  const parts = [];
+  let cur = [];
+  let size = 2;
+  for (const item of list) {
+    const n = Buffer.byteLength(JSON.stringify(item), 'utf8') + 1;
+    if (cur.length && size + n > maxBytes) { parts.push(cur); cur = []; size = 2; }
+    cur.push(item);
+    size += n;
+  }
+  if (cur.length) parts.push(cur);
+  return parts;
+}
+
 export async function saveComplaints(id, complaints, recalls, source) {
   const s = slug(id);
   const old = (await kvs.get(`line:${s}:meta`)) || { chunks: 0 };
-  const chunks = Math.ceil(complaints.length / CHUNK);
-  for (let i = 0; i < chunks; i++) await kvs.set(`line:${s}:c:${i}`, complaints.slice(i * CHUNK, (i + 1) * CHUNK));
+  const parts = chunkBySize(complaints);
+  const chunks = parts.length;
+  for (let i = 0; i < chunks; i++) await kvs.set(`line:${s}:c:${i}`, parts[i]);
   for (let i = chunks; i < old.chunks; i++) await kvs.delete(`line:${s}:c:${i}`);
   await kvs.set(`line:${s}:meta`, { chunks, recalls, source, savedAt: new Date().toISOString() });
 }

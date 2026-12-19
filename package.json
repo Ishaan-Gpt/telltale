@@ -9,7 +9,7 @@
     "bench:held-out": "node bench/benchmark.mjs data/nhtsa --held-out --out bench/held-out",
     "fetch": "node bench/fetch_sample.mjs data/nhtsa",
     "demo": "node scripts/local_demo.mjs",
-    "test": "node --test test/"
+    "test": "node --import ./test/register.mjs --test test/chaos.test.mjs"
   },
   "dependencies": {
     "@forge/api": "^8.6.1",

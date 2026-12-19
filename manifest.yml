@@ -1,0 +1,193 @@
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs22.x
+  description: Public vehicle complaints become verified safety signals in Jira, months before the recall.
+
+modules:
+  jira:globalPage:
+    - key: telltale-home
+      resource: home
+      render: native
+      resolver:
+        function: resolver
+      title: Telltale
+      icon: resource:icons;telltale.svg
+
+  jira:issuePanel:
+    - key: telltale-evidence
+      resource: panel
+      render: native
+      resolver:
+        function: resolver
+      title: Telltale evidence
+      icon: resource:icons;telltale.svg
+
+  consumer:
+    - key: ingest-consumer
+      queue: telltale-ingest
+      resolver:
+        function: ingest
+        method: ingest
+
+  scheduledTrigger:
+    - key: daily-refresh
+      function: daily
+      interval: day
+
+  rovo:agent:
+    - key: telltale-agent
+      name: Telltale
+      description: Answers questions about vehicle safety signals Telltale found in public NHTSA complaints, with the drivers' own words and the numbers behind each one.
+      prompt: |
+        You are Telltale, a vehicle safety signal analyst inside Jira. Telltale watches public NHTSA complaints for
+        the vehicle lines on its watchlist and flags a failure mode only when it is both unusual against every other
+        vehicle (n >= 3, PRR >= 2, chi-squared >= 4) and backed by at least three verbatim driver quotes, two distinct
+        incident dates and a safety consequence.
+
+        Always call an action before answering, and answer only from what it returns. Quote drivers word for word
+        with their NHTSA complaint number, give the numbers exactly as returned, and say when something is a replay of
+        the past. Never claim that a defect exists: Telltale flags patterns for engineers to judge. When asked how
+        well Telltale works, use the benchmark action and give the held-out numbers next to the simple counter.
+      conversationStarters:
+        - Which safety signals are lit right now?
+        - What would Telltale have flagged for the 2013 Hyundai Sonata on 1 April 2016?
+        - Show the evidence behind the engine failure signal on the Sonata
+        - How often is Telltale right?
+      actions:
+        - list-signals
+        - get-signal-timeline
+        - replay-as-of
+        - add-vehicle-line
+        - get-benchmark
+        - check-every-stage
+
+  action:
+    - key: list-signals
+      name: List safety signals
+      function: rovo-list-signals
+      actionVerb: GET
+      description: Lists the vehicles Telltale watches and every signal it has found (lit, covered by a recall, or refused by the verifier), with the evidence line and the Jira work item.
+      inputs:
+        vehicle:
+          title: Vehicle
+          type: string
+          required: false
+          description: Optional vehicle line, such as "2013 Hyundai Sonata" or "HYUNDAI|SONATA|2013". Leave empty for all.
+        status:
+          title: Status
+          type: string
+          required: false
+          description: Optional filter, one of "open", "covered" or "refused".
+    - key: get-signal-timeline
+      name: Get signal evidence and timeline
+      function: rovo-get-timeline
+      actionVerb: GET
+      description: Returns the evidence for one failure on one vehicle, including verbatim driver quotes, when Telltale first lit it, the recall that followed, and reports per month.
+      inputs:
+        vehicle:
+          title: Vehicle
+          type: string
+          required: true
+          description: Vehicle line, such as "2013 Hyundai Sonata".
+        failure:
+          title: Failure mode
+          type: string
+          required: true
+          description: Failure mode key or words, such as "engine_failure", "fire", "airbag" or "steering".
+    - key: replay-as-of
+      name: Replay a past date
+      function: rovo-replay
+      actionVerb: GET
+      description: Judges a watched vehicle using only the complaints filed by a past date, and shows what Telltale would have flagged then and which recalls came later.
+      inputs:
+        vehicle:
+          title: Vehicle
+          type: string
+          required: true
+          description: Vehicle line, such as "2013 Kia Optima".
+        date:
+          title: Date
+          type: string
+          required: true
+          description: The past date to replay, as YYYY-MM-DD.
+    - key: add-vehicle-line
+      name: Watch a vehicle line
+      function: rovo-add-line
+      actionVerb: CREATE
+      description: Adds a vehicle line (make, model, model year) to the watchlist; Telltale fetches its public complaints and opens work items for any signals.
+      inputs:
+        make:
+          title: Make
+          type: string
+          required: true
+          description: Manufacturer, such as "Hyundai".
+        model:
+          title: Model
+          type: string
+          required: true
+          description: Model name as NHTSA spells it, such as "Sonata".
+        year:
+          title: Model year
+          type: integer
+          required: true
+          description: Model year, such as 2013.
+    - key: get-benchmark
+      name: Get the benchmark
+      function: rovo-benchmark
+      actionVerb: GET
+      description: Returns Telltale's held-out benchmark against real NHTSA recalls, next to a simple complaint counter.
+    - key: check-every-stage
+      name: Check every stage
+      function: rovo-self-test
+      actionVerb: TRIGGER
+      description: Runs a live check of every stage of the Telltale pipeline and reports which Forge component carries each one.
+
+  rovo:mcp:
+    - key: telltale-mcp
+      name: Telltale
+      tools:
+        - list-signals
+        - get-signal-timeline
+        - replay-as-of
+        - get-benchmark
+        - check-every-stage
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: ingest
+      handler: index.ingestHandler
+      timeoutSeconds: 300
+    - key: daily
+      handler: index.daily
+    - key: rovo-list-signals
+      handler: index.rovoListSignals
+    - key: rovo-get-timeline
+      handler: index.rovoGetTimeline
+    - key: rovo-replay
+      handler: index.rovoReplay
+    - key: rovo-add-line
+      handler: index.rovoAddLine
+    - key: rovo-benchmark
+      handler: index.rovoBenchmark
+    - key: rovo-self-test
+      handler: index.rovoSelfTest
+
+resources:
+  - key: home
+    path: src/frontend/home.jsx
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: icons
+    path: static/icons
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - address: api.nhtsa.gov

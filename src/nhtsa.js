@@ -34,7 +34,7 @@ export async function fetchLine({ make, model, year }) {
   try {
     const [c, r] = await Promise.all([getJson(`/complaints/complaintsByVehicle?${q}`), getJson(`/recalls/recallsByVehicle?${q}`)]);
     const complaints = (c.results || []).map((x) => compact(normalizeComplaint(x, id))).filter((x) => x.filed != null);
-    const recalls = (r.results || []).map((x) => normalizeRecall(x, id));
+    const recalls = (r.results || []).map((x) => normalizeRecall(x, id)).map(({ text, ...rest }) => rest);
     return { line: id, complaints, recalls, source: 'api.nhtsa.gov' };
   } catch (e) {
     const snap = SNAPSHOTS[id];
