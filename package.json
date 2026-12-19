@@ -1,0 +1,24 @@
+{
+  "name": "telltale",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Telltale: public vehicle complaints become verified safety signals in Jira, months before the recall.",
+  "license": "MIT",
+  "scripts": {
+    "bench": "node bench/benchmark.mjs data/nhtsa",
+    "bench:held-out": "node bench/benchmark.mjs data/nhtsa --held-out --out bench/held-out",
+    "fetch": "node bench/fetch_sample.mjs data/nhtsa",
+    "demo": "node scripts/local_demo.mjs",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/bridge": "^7.5.1",
+    "@forge/events": "^3.0.13",
+    "@forge/kvs": "^2.1.5",
+    "@forge/react": "^12.6.2",
+    "@forge/resolver": "^2.0.2",
+    "@forge/teamwork-graph": "^5.5.0",
+    "react": "^18.3.1"
+  }
+}
