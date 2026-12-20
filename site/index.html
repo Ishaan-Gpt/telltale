@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telltale: the warning light for vehicle safety teams</title>
+<meta name="description" content="Telltale reads the complaints drivers file with NHTSA and lights up when one failure keeps coming back, months before the recall. A Forge app for Jira.">
+<meta name="theme-color" content="#140d12">
+<meta property="og:title" content="Telltale: the warning light for vehicle safety teams">
+<meta property="og:description" content="Lit 365 days before the recall. Telltale reads NHTSA complaints and opens the Jira work item with the evidence attached.">
+<meta property="og:image" content="/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+  // Decide the intro before first paint: once per session, never with reduced motion.
+  (function () {
+    var seen = false; try { seen = sessionStorage.getItem('tt-intro') === '1'; } catch (e) {}
+    var calm = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || /[?&]calm\b/.test(location.search);
+    document.documentElement.className = (seen || calm ? 'no-intro' : 'intro') + (calm ? ' calm' : '');
+  })();
+</script>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- The engine telltale (ISO 2575 style), drawn once and reused everywhere. -->
+    <path id="engine" d="M6 14V28M6 21H12M12 16H17V11H25V7H35V11H43L47 15H52V12H57V30H52V26H47L42 33H21L17 28H12Z"/>
+  </defs>
+</svg>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="edge" aria-hidden="true"></div>
+
+<!-- Intro: the lamp drawn as a blueprint while the page loads. -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-grid"></div>
+  <svg class="bp" viewBox="-8 -12 80 64">
+    <g class="bp-guides">
+      <line x1="-8" y1="20" x2="72" y2="20"/><line x1="32" y1="-12" x2="32" y2="52"/>
+      <line x1="-8" y1="7" x2="72" y2="7"/><line x1="-8" y1="33" x2="72" y2="33"/>
+      <line x1="6" y1="-12" x2="6" y2="52"/><line x1="57" y1="-12" x2="57" y2="52"/>
+      <circle cx="32" cy="20" r="27"/>
+    </g>
+    <use href="#engine" class="bp-ghost"/>
+    <path class="bp-draw" pathLength="1" d="M6 14V28M6 21H12M12 16H17V11H25V7H35V11H43L47 15H52V12H57V30H52V26H47L42 33H21L17 28H12Z"/>
+    <g class="bp-handles">
+      <g transform="translate(6 14)"><line x1="0" y1="-4" x2="0" y2="4"/><circle r="1"/></g>
+      <g transform="translate(35 7)"><line x1="-5" y1="0" x2="5" y2="0"/><circle r="1"/></g>
+      <g transform="translate(57 12)"><line x1="0" y1="-4" x2="0" y2="4"/><circle r="1"/></g>
+      <g transform="translate(42 33)"><line x1="-5" y1="0" x2="5" y2="0"/><circle r="1"/></g>
+      <g transform="translate(17 28)"><line x1="-4" y1="-4" x2="4" y2="4"/><circle r="1"/></g>
+      <g transform="translate(47 15)"><line x1="-4" y1="-4" x2="4" y2="4"/><circle r="1"/></g>
+    </g>
+  </svg>
+  <div class="intro-meta"><span class="intro-count">000</span><span>Reading 107,929 complaints</span></div>
+</div>
+
+<header class="chrome">
+  <a class="logo" href="#hero" aria-label="Telltale, back to top">TELLTALE</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#hero" data-nav="hero">Intro</a>
+    <a href="#lit" data-nav="lit">Proof</a>
+    <a href="#inside" data-nav="inside">Product</a>
+    <a href="#install" data-nav="install">Install</a>
+  </nav>
+  <button class="menu" aria-expanded="false" aria-controls="sheet"><i></i>Menu</button>
+</header>
+<div class="rail" aria-hidden="true"><i></i></div>
+<div class="cue" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9"/><path d="M10 6v8M6.5 10.5 10 14l3.5-3.5"/></svg><span>Scroll to continue</span></div>
+<p class="foot" aria-hidden="true">* Replayed using only the<br>complaints filed by each date</p>
+<div id="sheet" class="sheet" hidden>
+  <a href="#hero">Intro</a><a href="#lit">Proof</a><a href="#inside">Product</a><a href="#install">Install</a>
+</div>
+
+<main id="page">
+
+  <!-- 1 · Hero -->
+  <section id="hero" class="hero" data-tone="dark">
+    <h1 class="hero-mark" aria-label="Telltale"><span>TELLTALE</span></h1>
+    <p class="hero-tag">Made for safety teams.<br>Built for Jira.</p>
+    <p class="hero-copy">Telltale reads every complaint drivers file with NHTSA about the vehicles you watch, and when one failure keeps coming back it lights up and opens a Jira work item with the evidence already attached.</p>
+    <div class="hero-card glass">
+      <h2>Lit 365 days before the recall.</h2>
+      <p>The 2013 Sonata's seizing engine, caught from drivers' own complaints a full year before Hyundai recalled it.</p>
+    </div>
+    <a class="hero-replay glass" href="#lit">
+      <svg class="spark" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+      <span><i></i>Watch it light</span>
+    </a>
+  </section>
+
+  <!-- 2 · Isn't just a warning light -->
+  <section id="isnt" class="chapter" style="--len:300" data-tone="dark">
+    <div class="stage">
+      <h2 class="isnt-title"><span class="wipe" data-text="Isn't just a">Isn't just a</span><span class="wipe" data-text="warning light.">warning light.</span></h2>
+      <p class="isnt-copy fill">Telltale is a warning light for every vehicle line you watch, measured against 107,929 complaints across 129 vehicle lines and checked twice before it ever turns on.</p>
+    </div>
+  </section>
+
+  <!-- 3 · Lit a year early (the proof) -->
+  <section id="lit" class="chapter" style="--len:420" data-tone="dark">
+    <div class="stage">
+      <h2 class="lit-title">Lit a year early<sup>*</sup></h2>
+      <p class="lit-label">2013 Hyundai Sonata · Engine seized or failed</p>
+      <div class="lit-chart" aria-hidden="true">
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none"><g class="lc-grid"></g><path class="lc-area"/><path class="lc-line"/><g class="lc-marks"></g></svg>
+        <div class="lc-labels"></div>
+      </div>
+      <div class="lit-count"><b>0</b><span>days before<br>recall 17V226</span></div>
+      <p class="lit-side">Nine drivers had reported a seized or failed engine when Telltale lit at the end of March 2016, and Hyundai's recall came 365 days later.</p>
+      <p class="sr-only">Cumulative reports of a seized or failed engine on the 2013 Hyundai Sonata: the first in July 2015, nine by March 2016 when Telltale lit, and recall 17V226 on 31 March 2017.</p>
+    </div>
+  </section>
+
+  <!-- 4 · In the drivers' own words -->
+  <section id="words" class="chapter" style="--len:520" data-tone="dark">
+    <div class="stage">
+      <p class="words-small">In the drivers'</p>
+      <p class="words-head"><span>In the drivers'</span><b>own words</b></p>
+      <div class="words-giant" aria-hidden="true">own words</div>
+      <div class="words-frame" aria-hidden="true"><i></i></div>
+      <div class="words-track"></div>
+      <div class="words-note glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg><p><b>Verbatim</b>Every quote is checked word for word against the complaint it came from, or it isn't shown.</p></div>
+    </div>
+  </section>
+
+  <!-- 5 · How it decides -->
+  <section id="how" class="chapter" style="--len:640" data-tone="dark">
+    <div class="stage">
+      <div class="how-viz"><canvas></canvas></div>
+      <article class="how-item" data-i="0">
+        <div class="how-panel glass">
+          <span class="how-ico"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></svg></span>
+          <h3>A wide net first</h3>
+          <p>Each failure on a vehicle line is measured against every other line, so it only counts when drivers report it here far more often than anywhere else.</p>
+        </div>
+        <h4 class="how-big">Catches the pattern</h4>
+        <div class="how-formula"><span class="f">PRR = <i>a</i>/(<i>a</i>+<i>b</i>) ÷ <i>c</i>/(<i>c</i>+<i>d</i>)</span><span class="c">Evans criteria · n ≥ 3 · PRR ≥ 2 · χ² ≥ 4</span></div>
+      </article>
+      <article class="how-item" data-i="1">
+        <div class="how-panel glass">
+          <span class="how-ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+          <h3>A strict check second</h3>
+          <p>Before anything reaches your team, the cluster needs reports from at least two different days, three quotes we can show word for word, and a real danger such as a crash, a fire or a stall.</p>
+        </div>
+        <h4 class="how-big">Refuses what it can't prove</h4>
+        <div class="how-formula"><span class="f">≥ 2 dates · ≥ 3 quotes · 1 danger</span><span class="c">Every pass and every refusal keeps its reasons</span></div>
+      </article>
+      <article class="how-item" data-i="2">
+        <div class="how-panel glass">
+          <span class="how-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <h3>Tested on cars it never saw</h3>
+          <p>On 102 held-out vehicle-years, a plain complaint counter raised 1,708 false alarms while Telltale raised 170, and Telltale still lit 64 recalls early, a median of 16 months ahead.</p>
+        </div>
+        <h4 class="how-big">Now 10× fewer false alarms</h4>
+        <div class="how-formula"><span class="f">precision 22% <i>vs</i> 7%</span><span class="c">81,844 complaints · 703 recalls · held out</span></div>
+      </article>
+      <div class="how-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- 6 · Replay any date (interactive) -->
+  <section id="replay" class="replay" data-tone="dark">
+    <div class="replay-in">
+      <p class="replay-small">Pick any day and</p>
+      <h2 class="replay-title">replay the past</h2>
+      <p class="replay-sub">Pick a vehicle and a month, and Telltale shows exactly what it would have flagged then, using only the complaints filed by that day.</p>
+      <div class="rp" role="group" aria-label="Replay controls">
+        <div class="rp-cars" role="tablist"></div>
+        <div class="rp-time">
+          <output class="rp-date">March 2016</output>
+          <input class="rp-range" type="range" min="0" max="100" value="0" aria-label="Month to replay">
+          <div class="rp-axis"></div>
+        </div>
+        <ul class="rp-lit" aria-live="polite"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Exactly once -->
+  <section id="once" class="once" data-tone="dark">
+    <div class="once-in">
+      <p class="once-small">Even when it crashes:</p>
+      <h2 class="once-title">one signal,<br>one work item</h2>
+      <p class="once-copy">We killed Telltale at four different points halfway through a write and ran two copies at the same moment, and every retry still finished with nothing lost and nothing opened twice.</p>
+      <svg class="once-map" viewBox="0 0 720 220" aria-hidden="true">
+        <g class="om-lines"></g>
+        <g class="om-node"><rect x="586" y="86" width="104" height="48" rx="8"/><text x="638" y="116">TT-1</text></g>
+      </svg>
+      <div class="once-card glass">
+        <div class="once-row"><span>Work items opened twice, across every crash and race</span><b>0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Built in (light chapter) -->
+  <section id="jira" class="jira" data-tone="light">
+    <div class="jira-hero">
+      <p class="jira-small">A Forge app, so it comes</p>
+      <h2 class="jira-giant">built in</h2>
+      <p class="jira-copy">There's no server to run and nothing to host, because Telltale is a Forge app that lives inside your Atlassian site and keeps what it learns there.</p>
+    </div>
+    <div class="jira-cards">
+      <article class="jc jc-num">
+        <h3>Median head start on a recall</h3>
+        <b>493</b>
+        <p>days, across the 64 recalls it lit early in the held-out test.</p>
+      </article>
+      <article class="jc jc-panel">
+        <h3>Evidence on every work item</h3>
+        <svg viewBox="0 0 200 140" aria-hidden="true">
+          <rect x="20" y="14" width="160" height="112" rx="10"/>
+          <path class="ln" d="M36 34h70M36 46h40"/>
+          <path class="ch" d="M36 96 56 92 76 90 96 82 116 70 136 52 164 40"/>
+          <circle class="dot" cx="136" cy="52" r="4"/>
+          <path class="ln" d="M36 110h120"/>
+        </svg>
+        <p>Each work item it opens carries a panel with the chart, the drivers' own words and the clock for the Part 573 defect report.</p>
+      </article>
+      <article class="jc jc-chat">
+        <h3>Ask in plain words</h3>
+        <div class="bubbles" aria-hidden="true">
+          <span class="q">What's lit on the 2013 Sonata?</span>
+          <span class="a">Headlights going out: 11 reports, and no recall yet.</span>
+          <span class="q">Replay it on 1 April 2016</span>
+          <span class="a">Brakes, acceleration and engine failure.</span>
+        </div>
+        <p>The Rovo agent answers questions about any line you watch and can replay any date for you.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 9 · Track record -->
+  <section id="record" class="record" data-tone="dark">
+    <div class="record-hero">
+      <p class="record-copy">Don't take our word for it. These are vehicles Telltale had never seen, and the recalls it saw coming.</p>
+      <div class="record-bar"><span>Track record · held-out test</span><span>Six of the 64 recalls it lit early</span></div>
+    </div>
+    <div class="record-table" role="table" aria-label="Recalls Telltale lit early in the held-out test">
+      <div class="rt-head" role="row"><span role="columnheader">Vehicle</span><span role="columnheader">Failure</span><span role="columnheader">Lit</span><span role="columnheader">Recall</span><span role="columnheader">Head start</span></div>
+      <div class="rt-body"></div>
+    </div>
+  </section>
+
+  <!-- 10 · Inside the product -->
+  <section id="inside" class="inside" data-tone="dark">
+    <p class="inside-small">Choose where you see</p>
+    <h2 class="inside-mark">TELLTALE</h2>
+    <div class="inside-tabs" role="tablist" aria-label="Product surfaces">
+      <button role="tab" aria-selected="true" data-tab="page">Signals page</button>
+      <button role="tab" aria-selected="false" data-tab="panel">Evidence panel</button>
+      <button role="tab" aria-selected="false" data-tab="rovo">Rovo agent</button>
+    </div>
+    <div class="screen" aria-live="polite"></div>
+    <div class="inside-cols">
+      <article><h3>Signals page</h3><p>Every line you watch, what's lit on it today, and the proof behind each decision.</p><dl><dt>Refresh</dt><dd>Daily</dd><dt>Lines</dt><dd>Any make and model</dd><dt>Replay</dt><dd>Any date</dd></dl></article>
+      <article><h3>Evidence panel</h3><p>On each work item it opens: the chart, the drivers' quotes and the Part 573 clock.</p><dl><dt>Quotes</dt><dd>Verbatim only</dd><dt>Clock</dt><dd>5 business days</dd><dt>Duplicates</dt><dd>Never</dd></dl></article>
+      <article><h3>Rovo agent</h3><p>Ask about any line in plain words, or plug the same tools into your own agent over MCP.</p><dl><dt>Actions</dt><dd>6</dd><dt>MCP tools</dt><dd>5</dd><dt>Answers from</dt><dd>Your own data</dd></dl></article>
+    </div>
+  </section>
+
+  <!-- 11 · Install -->
+  <footer id="install" class="end" data-tone="dark">
+    <div class="end-lamp" aria-hidden="true"><svg viewBox="0 0 64 40"><use href="#engine"/></svg></div>
+    <h2 class="end-title">Every recall started as a complaint somebody filed.</h2>
+    <p class="end-sub">Telltale makes sure someone on your team reads it in time.</p>
+    <div class="end-ctas">
+      <a class="btn btn-lamp" href="#install" data-todo="marketplace-link">Add Telltale to Jira</a>
+      <a class="btn" href="#install" data-todo="repo-link">Read the source</a>
+    </div>
+    <div class="end-meta">
+      <span>Made by Ishaan for Atlassian Codegeist 2026</span>
+      <span>Complaint and recall data: NHTSA, public domain</span>
+    </div>
+  </footer>
+</main>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
