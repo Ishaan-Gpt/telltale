@@ -75,4 +75,4 @@ export async function daily() {
   return { statusCode: 204 };
 }
 
-export * from './rovo.js';
+export { rovoListSignals, rovoGetTimeline, rovoReplay, rovoAddLine, rovoBenchmark, rovoSelfTest } from './rovo.js';
