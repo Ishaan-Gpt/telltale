@@ -240,6 +240,14 @@ function ProofTab({ state }) {
   );
 }
 
+function ProofStrip({ b }) {
+  return (
+    <SectionMessage appearance="success" title={`Tested on ${b.data.complaints.toLocaleString()} real complaints and ${b.data.recalls} recalls it was never tuned on`}>
+      <Text>Across {b.data.lines} vehicle model years, Telltale lit {b.coverage.telltaleLitFirst} recalls before they were issued, a median of {months(b.coverage.telltaleLeadMedianDays)} early, with {b.falseAlarmRatio.toFixed(0)}× fewer false alarms than counting complaints. The full scorecard and a live check of every stage are on the Proof tab.</Text>
+    </SectionMessage>
+  );
+}
+
 function App() {
   const [state, setState] = useState(null);
   const [err, setErr] = useState(null);
@@ -261,6 +269,7 @@ function App() {
         <Heading size="xlarge">Telltale</Heading>
         <Text>Telltale reads the complaints drivers file with NHTSA about the vehicles you watch, and when one failure keeps coming back it opens a Jira work item with the drivers' own words, often many months before any recall.</Text>
       </Stack>
+      {state.benchmark?.heldOut && <ProofStrip b={state.benchmark.heldOut} />}
       {!state.config.projectKey && <Setup onSaved={reload} />}
       <Inline space="space.150" shouldWrap>
         <Stat value={state.lines.length} label="vehicles watched" />
