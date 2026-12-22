@@ -1,5 +1,7 @@
 // Telltale Forge backend: resolvers for the UI Kit pages, the ingest consumer, the daily refresh, and Rovo actions.
-import Resolver from '@forge/resolver';
+import * as ResolverModule from '@forge/resolver';
+// src is "type": "module", so webpack hands back the CommonJS exports object here; take the class from it.
+const Resolver = ResolverModule.default?.default ?? ResolverModule.default ?? ResolverModule;
 import { listMakes, listModels } from './nhtsa.js';
 import * as store from './store.js';
 import * as svc from './service.js';
