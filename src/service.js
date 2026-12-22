@@ -11,6 +11,24 @@ import * as store from './store.js';
 import { ensureIssue, signalId } from './jira.js';
 
 export const queue = new Queue({ key: 'telltale-ingest' });
+
+/**
+ * Hand lines to the ingest queue. If the queue refuses the push (the async events API answered
+ * 400 on the live site), ingest them right here instead, so a vehicle is never left stuck as "queued".
+ */
+export async function enqueue(lines) {
+  const jobs = lines.map((l) => ({ id: l.id, make: l.make, model: l.model, year: l.year }));
+  try {
+    await queue.push(jobs.map((body) => ({ body })));
+    return 'queued';
+  } catch (e) {
+    console.warn(`queue push failed (${e.message}); ingesting ${jobs.length} line(s) inline`);
+    await Promise.all(jobs.map(async (j) => {
+      try { await runIngest(j); } catch (err) { await store.updateLine(j.id, { status: 'error', error: String(err.message || err).slice(0, 300) }); }
+    }));
+    return 'inline';
+  }
+}
 export { background, benchmark };
 
 export function titleCase(s) {
@@ -56,7 +74,7 @@ export async function addLines(list) {
     added.push(entry);
   }
   await store.setLines(lines);
-  if (added.length) await queue.push(added.map((l) => ({ body: { id: l.id, make: l.make, model: l.model, year: l.year } })));
+  if (added.length) await enqueue(added);
   return added.map((l) => ({ ...l, vehicle: vehicleName(l) }));
 }
 export const addDemoLines = () => addLines(DEMO_LINES);

@@ -26,7 +26,7 @@ resolver.define('refreshLine', async ({ payload }) => {
   const l = (await store.getLines()).find((x) => x.id === payload.id);
   if (!l) throw new Error('Unknown vehicle line');
   await store.updateLine(l.id, { status: 'queued' });
-  await svc.queue.push({ body: { id: l.id, make: l.make, model: l.model, year: l.year } });
+  await svc.enqueue([l]);
   return true;
 });
 resolver.define('removeLine', async ({ payload }) => {
@@ -73,7 +73,7 @@ export const ingestHandler = consumer.getDefinitions();
 // ---- daily refresh (scheduledTrigger)
 export async function daily() {
   const lines = await store.getLines();
-  if (lines.length) await svc.queue.push(lines.map((l) => ({ body: { id: l.id, make: l.make, model: l.model, year: l.year } })));
+  if (lines.length) await svc.enqueue(lines);
   return { statusCode: 204 };
 }
 
