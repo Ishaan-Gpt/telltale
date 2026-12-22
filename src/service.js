@@ -170,7 +170,7 @@ export function addBusinessDays(from, n) {
 export const getClock = (issueKey) => kvs.get(`clock:${issueKey}`);
 export async function setClock(issueKey, accountId) {
   const now = new Date();
-  const clock = { determinedAt: now.toISOString(), dueAt: addBusinessDays(now, 5).toISOString(), by: accountId || null };
+  const clock = { determinedAt: now.toISOString(), dueAt: addBusinessDays(now, 5).toISOString() };
   await kvs.set(`clock:${issueKey}`, clock);
   return clock;
 }

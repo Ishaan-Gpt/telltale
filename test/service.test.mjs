@@ -49,7 +49,7 @@ for (const [from, n, expect] of [
 test('setClock stores determination and a 5-business-day due date', async () => {
   reset();
   const clock = await svc.setClock('TT-1', 'acct-1');
-  assert.equal(clock.by, 'acct-1');
+  assert.equal('by' in clock, false); // no account id is stored (privacy: no personal data)
   assert.ok(Date.parse(clock.dueAt) > Date.parse(clock.determinedAt));
   assert.deepEqual(await svc.getClock('TT-1'), clock);
 });
