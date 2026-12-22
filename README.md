@@ -122,7 +122,7 @@ Try asking: "Which safety signals are lit right now?", "What would Telltale have
 ## Run it locally, no Jira needed
 
 ```
-npm test       # chaos tests against in-memory Forge mocks, no network
+npm test       # 157 tests: chaos audit + core detector/mode/data/manifest audit, no network
 npm run demo   # detector over the bundled snapshots, plus the Sonata replay
 ```
 
@@ -189,7 +189,7 @@ the install link here and on the landing page buttons in `site/index.html` (mark
 | `src/frontend/` | UI Kit pages: signals home and evidence panel |
 | `src/data/` | Bundled background counts, demo snapshots, benchmark summaries |
 | `bench/` | Benchmark replay, held-out split, committed results |
-| `test/` | Chaos tests with in-memory Forge mocks |
+| `test/` | 157 tests: chaos audit (exactly-once) + core audit (detector, modes, data, manifest) |
 | `site/` | Landing page (Vite), data built from the real detector |
 | `docs/` | Screenshots and benchmark report with charts |
 
