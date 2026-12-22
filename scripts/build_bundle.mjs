@@ -3,7 +3,10 @@
 //    vehicles" side of the PRR when a line is analysed inside Jira)
 //  - src/data/snapshots/<line>.json: compact complaints + recalls for the demo lines, used when api.nhtsa.gov is
 //    unreachable (judging runs into February 2027) and by the local demo.
-// Usage: node scripts/build_bundle.mjs [dataDir]
+//  - src/data/benchmark.json: the committed benchmark summaries (held out and full run) plus the six held-out
+//    signals with the longest lead before their recall. Copied from bench/, never recomputed here, so the app
+//    always shows the exact numbers in bench/RESULTS.md and bench/held-out/RESULTS.md.
+// Usage: node bench/fetch_sample.mjs data/nhtsa && node scripts/build_bundle.mjs [dataDir]
 import fs from 'node:fs';
 import path from 'node:path';
 import { normalizeComplaint, normalizeRecall, lineId, iso } from '../src/core/normalize.js';
@@ -42,3 +45,13 @@ for (const [make, model, y] of DEMO) {
   console.log(`snapshot ${id}: ${snap.complaints.length} complaints, ${snap.recalls.length} recalls, ${(fs.statSync(`src/data/snapshots/${s}.json`).size / 1024).toFixed(0)} KB`);
 }
 fs.writeFileSync('src/data/snapshots/index.json', JSON.stringify(index, null, 1));
+
+const heldOut = JSON.parse(fs.readFileSync('bench/held-out/results.json', 'utf8'));
+const all = JSON.parse(fs.readFileSync('bench/results.json', 'utf8'));
+const examples = heldOut.signals
+  .filter((s) => s.outcome === 'came true')
+  .sort((a, b) => b.leadDays - a.leadDays)
+  .slice(0, 6)
+  .map((s) => ({ line: s.line, mode: s.mode, label: s.label, lit: s.firedAt, recall: s.recall, leadDays: s.leadDays, evidenceLine: s.evidenceLine }));
+fs.writeFileSync('src/data/benchmark.json', JSON.stringify({ heldOut: heldOut.summary, all: all.summary, examples }, null, 1));
+console.log(`benchmark: held out ${heldOut.summary.data.lines} lines, full run ${all.summary.data.lines} lines, ${examples.length} examples`);

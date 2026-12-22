@@ -1,0 +1,170 @@
+{
+ "heldOut": {
+  "data": {
+   "lines": 102,
+   "complaints": 81844,
+   "recalls": 703,
+   "through": "2026-12-17"
+  },
+  "rules": {
+   "minN": 3,
+   "minPrr": 2,
+   "minChi2": 4,
+   "minDistinctIncidents": 2,
+   "minQuotes": 3,
+   "windowDays": 730
+  },
+  "horizonYears": 3,
+  "telltale": {
+   "fired": 245,
+   "judged": 218,
+   "trueN": 48,
+   "falseN": 170,
+   "lead": 311,
+   "precision": 0.22018348623853212,
+   "knownAlready": 109,
+   "refusedClusters": 47
+  },
+  "naive": {
+   "fired": 1983,
+   "judged": 1831,
+   "trueN": 123,
+   "falseN": 1708,
+   "lead": 287,
+   "precision": 0.06717640633533588
+  },
+  "coverage": {
+   "detectableRecalls": 137,
+   "telltaleLitFirst": 64,
+   "naiveLitFirst": 88,
+   "telltaleLeadMedianDays": 493,
+   "naiveLeadMedianDays": 1014
+  },
+  "falseAlarmRatio": 10.047058823529412,
+  "seconds": 18.245
+ },
+ "all": {
+  "data": {
+   "lines": 129,
+   "complaints": 107929,
+   "recalls": 1005,
+   "through": "2026-12-17"
+  },
+  "rules": {
+   "minN": 3,
+   "minPrr": 2,
+   "minChi2": 4,
+   "minDistinctIncidents": 2,
+   "minQuotes": 3,
+   "windowDays": 730
+  },
+  "horizonYears": 3,
+  "telltale": {
+   "fired": 311,
+   "judged": 272,
+   "trueN": 57,
+   "falseN": 215,
+   "lead": 331,
+   "precision": 0.20955882352941177,
+   "knownAlready": 159,
+   "refusedClusters": 62
+  },
+  "naive": {
+   "fired": 2530,
+   "judged": 2331,
+   "trueN": 172,
+   "falseN": 2159,
+   "lead": 303,
+   "precision": 0.07378807378807378
+  },
+  "coverage": {
+   "detectableRecalls": 178,
+   "telltaleLitFirst": 76,
+   "naiveLitFirst": 116,
+   "telltaleLeadMedianDays": 486,
+   "naiveLeadMedianDays": 965
+  },
+  "falseAlarmRatio": 10.04186046511628,
+  "seconds": 17.663
+ },
+ "examples": [
+  {
+   "line": "CHEVROLET|COBALT|2005",
+   "mode": "steering",
+   "label": "Steering lost or locked",
+   "lit": "2007-07-31",
+   "recall": {
+    "campaign": "10V073000",
+    "date": "2010-03-03",
+    "component": "STEERING:ELECTRIC POWER ASSIST SYSTEM"
+   },
+   "leadDays": 945,
+   "evidenceLine": "PRR ∞ (χ² 5.7) · 12 reports of steering lost or locked · 1 fire, 1 crash, 1 injury · \"DT*: THE CONTACT STATED WHILE DRIVING THE POWER STEERING FAILED.\""
+  },
+  {
+   "line": "KIA|FORTE|2012",
+   "mode": "airbag",
+   "label": "Airbag did not deploy, or deployed by itself",
+   "lit": "2015-10-31",
+   "recall": {
+    "campaign": "18V363000",
+    "date": "2018-06-01",
+    "component": "AIR BAGS: AIR BAG/RESTRAINT CONTROL MODULE"
+   },
+   "leadDays": 943,
+   "evidenceLine": "PRR 5.1 (χ² 6.3) · 3 reports of airbag did not deploy, or deployed by itself · 3 crashes, 3 injuries, 1 death · \"THE KIA WAS IN A SERIOUS FATAL FRONTAL IMPACT BUT THE AIRBAGS DID NOT DEPLOY.\""
+  },
+  {
+   "line": "KIA|FORTE|2014",
+   "mode": "engine_failure",
+   "label": "Engine seized or failed",
+   "lit": "2018-06-30",
+   "recall": {
+    "campaign": "20V750000",
+    "date": "2020-12-02",
+    "component": "ENGINE"
+   },
+   "leadDays": 885,
+   "evidenceLine": "PRR 4.2 (χ² 4.4) · 3 reports of engine seized or failed · 1 fire · \"2014 KIA FORTE EXPERIENCED AN UNEXPLAINED CATASTROPHIC ENGINE FIRE WHILE DRIVING DOWN THE ...\""
+  },
+  {
+   "line": "TESLA|MODEL S|2013",
+   "mode": "airbag",
+   "label": "Airbag did not deploy, or deployed by itself",
+   "lit": "2015-08-31",
+   "recall": {
+    "campaign": "18V031000",
+    "date": "2018-01-09",
+    "component": "AIR BAGS:FRONTAL:PASSENGER SIDE:INFLATOR MODULE"
+   },
+   "leadDays": 861,
+   "evidenceLine": "PRR 4.9 (χ² 5.9) · 3 reports of airbag did not deploy, or deployed by itself · 1 fire, 3 crashes, 7 injuries, 1 death · \"SUGGESTING THERE MAY BE A STRUCTURAL WEAKNESS THAT ALLOWED THE TESLA TO BREAK IN HALF, FRA...\""
+  },
+  {
+   "line": "TOYOTA|RAV4|2016",
+   "mode": "fire",
+   "label": "Fire, smoke or melting",
+   "lit": "2021-07-31",
+   "recall": {
+    "campaign": "23V734000",
+    "date": "2023-11-01",
+    "component": "ELECTRICAL SYSTEM:12V/24V/48V BATTERY"
+   },
+   "leadDays": 822,
+   "evidenceLine": "PRR 3 (χ² 6.2) · 6 reports of fire, smoke or melting · 5 fires, 1 crash, 2 injuries · \"The contact stated that while driving approximately 50 mph when they noticed smoke and fla...\""
+  },
+  {
+   "line": "KIA|SORENTO|2012",
+   "mode": "fire",
+   "label": "Fire, smoke or melting",
+   "lit": "2016-10-31",
+   "recall": {
+    "campaign": "18V907000",
+    "date": "2018-12-19",
+    "component": "FUEL SYSTEM, GASOLINE:DELIVERY:HOSES, LINES/PIPING, AND FITTINGS"
+   },
+   "leadDays": 778,
+   "evidenceLine": "PRR 2.5 (χ² 4) · 6 reports of fire, smoke or melting · 3 fires · \"I WENT TO THE WINDOW TO LOOK OUT, AND IMMEDIATELY SEE THAT THE CAR WAS ON FIRE.\""
+  }
+ ]
+}

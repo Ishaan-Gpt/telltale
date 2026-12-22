@@ -1,0 +1,25 @@
+{
+ "total": 107974,
+ "byMode": {
+  "stall": 14946,
+  "fire": 5603,
+  "hv_battery": 224,
+  "steering": 4268,
+  "transmission": 8358,
+  "rollaway": 534,
+  "electrical": 1344,
+  "acceleration": 786,
+  "brakes": 1050,
+  "airbag": 1255,
+  "fuel_leak": 1429,
+  "lights_out": 215,
+  "door": 268,
+  "wheel": 555,
+  "phantom_brake": 387,
+  "engine_failure": 2981,
+  "seatbelt": 81,
+  "camera": 199
+ },
+ "lines": 129,
+ "through": "2026-12-20"
+}

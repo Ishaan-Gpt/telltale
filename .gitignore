@@ -1,4 +1,6 @@
 node_modules/
-data/
+# Raw NHTSA downloads stay local. The bundled copy under src/data ships with the app,
+# so anchor this rule to the repo root or it also swallows src/data.
+/data/
 *.log
 .env

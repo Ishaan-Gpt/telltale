@@ -1,0 +1,38 @@
+[
+ {
+  "line": "HYUNDAI|SONATA|2013",
+  "make": "HYUNDAI",
+  "model": "SONATA",
+  "year": 2013,
+  "file": "HYUNDAI_SONATA_2013.json",
+  "complaints": 1921,
+  "recalls": 9
+ },
+ {
+  "line": "KIA|OPTIMA|2013",
+  "make": "KIA",
+  "model": "OPTIMA",
+  "year": 2013,
+  "file": "KIA_OPTIMA_2013.json",
+  "complaints": 1392,
+  "recalls": 9
+ },
+ {
+  "line": "CHEVROLET|BOLT EV|2019",
+  "make": "CHEVROLET",
+  "model": "BOLT EV",
+  "year": 2019,
+  "file": "CHEVROLET_BOLT_EV_2019.json",
+  "complaints": 179,
+  "recalls": 6
+ },
+ {
+  "line": "FORD|FUSION|2014",
+  "make": "FORD",
+  "model": "FUSION",
+  "year": 2014,
+  "file": "FORD_FUSION_2014.json",
+  "complaints": 1436,
+  "recalls": 19
+ }
+]
