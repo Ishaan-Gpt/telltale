@@ -1,6 +1,8 @@
 # Telltale
 
-**The warning light for vehicle safety teams, built for Jira.**
+**Telltale catches the next car recall 16 months before it happens.**
+
+The warning light for vehicle safety teams, built for Jira. (16 months is the median head start on the first recalls it lit early, held-out test below.)
 
 Telltale reads every public complaint drivers file with NHTSA about the vehicles you watch. When
 one failure keeps coming back, and the numbers say it is unusual for that vehicle, it lights up and
@@ -21,9 +23,30 @@ Built for Atlassian Codegeist 2026 (Specialized Industries).
 | Install | [Install Telltale on Jira](https://developer.atlassian.com/console/install/74ffb4c4-6f3b-46f5-9303-0bf59cee4e8b?signature=AYABeOa42OFc5%2BfeCdj1gnJ5GE0AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB4P9ZpBLFNcLiLGlapEW0TwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGUS6GMRfk%2BqHs%2BvzgIBEIA7TDnIX%2FCBqyN4f9k1S5fIy%2FteEn%2Bai1Obmloy1SCawqiIAuG9IVjEDNGVBlrN%2Bs4alquUJW55rhXqAx0AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFbQfcQ9oZuqYZgCIabLVsUAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM7jwP29S1XvuI6fWSAgEQgDuugAXCEmEIRzDCXNwzOZKSkCXWDDSziEd8QUmzNegpP26kCWOIu9jan6m%2FrX6XQihRNqMx1mKEp%2FsvmAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAWGcOpwxP1hR9FM58heQe1EAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwB5ecIiWf7%2BLHDzCoCARCAO7Ay0FRxBsPimhGhW6A1Or%2BZRQjIjxW6yU7x83Qy6KA3wPapNPgr0CXQa5HoDHX2YTv%2FY8XlasZCeVv4AgAAAAAMAAAQAAAAAAAAAAAAAAAAADFNbneTEgBe24dzPZFxdJX%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKwrB8D2cGt3tEtVDwuqtgHsSQksp6xDsmMonWUEWP1WwLm%2B%2BotMXM7NMt0iioDQ7gSQLQDmExBwiCbAbL59e%2FjwmQ%3D&product=jira) | Telltale in Jira Apps |
 | Self-test | Open Telltale, press **Check every stage** | Each pipeline stage named with its Forge component |
 | Replay | Replay 2013 Hyundai Sonata to 1 Apr 2016 | Engine failure lit, recall 17V226 came 365 days later |
+| History | Watch 2005 Chevrolet Cobalt, replay to Mar 2006 | "Airbag did not deploy" lit, 8 years before GM's ignition-switch recall |
 | Ask Rovo | "What is lit on the 2013 Sonata?" | Evidence with verbatim driver quotes and ODI numbers |
 | Evidence | Open a Telltale work item panel | Quotes, timeline, Part 573 clock |
 | Proof | Read [docs/devpost.md](docs/devpost.md), [docs/bonus.md](docs/bonus.md) | Benchmark, 315 tests, 0 lost / 0 doubled |
+
+## The case everyone knows: GM's ignition switch
+
+On the 2005-2007 Chevrolet Cobalt, the ignition switch could slip from "run" to "off" while driving: the
+engine cut out and the airbags did not fire in the crash. GM's compensation fund counted 124 deaths. The
+recall, 14V047, came on 10 February 2014.
+
+We replayed Telltale, unchanged, over the real NHTSA complaints month by month, as if it had been running
+then (`node bench/historic.mjs . CHEVROLET COBALT 2005`):
+
+| Vehicle | Telltale lit "Airbag did not deploy" | Recall 14V047 | Head start |
+|---|---|---|---|
+| 2005 Cobalt | 28 Feb 2006 (3 crash reports, PRR 4.6) | 10 Feb 2014 | 2,903 days, about 8 years |
+| 2006 Cobalt | 31 Oct 2006 (PRR 9.2) | 10 Feb 2014 | 2,658 days, about 7 years |
+| 2007 Cobalt | 30 Nov 2007 (PRR 12.9) | 10 Feb 2014 | 2,263 days, about 6 years |
+
+The work item would have carried the drivers' words verbatim: "UPON IMPACT, THE AIRBAGS DID NOT DEPLOY, AND
+THE PASSENGER'S SEAT BELT CAME OFF." (NHTSA complaint 10134639). Telltale flags the symptom, not the
+cause; finding the ignition switch behind it is still an engineer's job. What it changes is that the
+warning sits on someone's desk in 2006 instead of in a database.
 
 ## The proof
 

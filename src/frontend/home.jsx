@@ -129,6 +129,13 @@ function AddLine({ onAdded }) {
           try { await invoke('addLine', { year, make: make.value, model: model.value }); setModel(null); onAdded(); } catch (e) { setErr(e.message); } finally { setAdding(false); }
         }}>Watch</LoadingButton>
       </Inline>
+      <Inline space="space.100" alignBlock="center" shouldWrap>
+        <Text>Or replay the case everyone knows, GM's ignition switch: Telltale lit "airbag did not deploy" in February 2006, eight years before the recall.</Text>
+        <LoadingButton isLoading={adding} onClick={async () => {
+          setAdding(true);
+          try { await invoke('addLine', { year: 2005, make: 'CHEVROLET', model: 'COBALT' }); onAdded(); } catch (e) { setErr(e.message); } finally { setAdding(false); }
+        }}>Watch the 2005 Chevrolet Cobalt</LoadingButton>
+      </Inline>
     </Stack>
   );
 }
