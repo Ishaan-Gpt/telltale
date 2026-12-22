@@ -14,6 +14,17 @@ and to stay quiet the rest of the time.
 
 Built for Atlassian Codegeist 2026 (Specialized Industries).
 
+## For the jury
+
+| Step | What to do | What you will see |
+|---|---|---|
+| Install | Install link: _posted in Devpost submission_ | Telltale in Jira Apps |
+| Self-test | Open Telltale, press **Check every stage** | Each pipeline stage named with its Forge component |
+| Replay | Replay 2013 Hyundai Sonata to 1 Apr 2016 | Engine failure lit, recall 17V226 came 365 days later |
+| Ask Rovo | "What is lit on the 2013 Sonata?" | Evidence with verbatim driver quotes and ODI numbers |
+| Evidence | Open a Telltale work item panel | Quotes, timeline, Part 573 clock |
+| Proof | Read [docs/devpost.md](docs/devpost.md), [docs/bonus.md](docs/bonus.md) | Benchmark, 315 tests, 0 lost / 0 doubled |
+
 ## The proof
 
 On 31 March 2016, nine drivers had reported a seized or failed engine in the 2013 Hyundai Sonata.
