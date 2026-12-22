@@ -3,6 +3,13 @@ app:
   runtime:
     name: nodejs22.x
   description: Public vehicle complaints become verified safety signals in Jira, months before the recall.
+  rovo:
+    tag: SAFETY
+    description: Vehicle safety signals from public complaints, with verbatim evidence.
+    keywords:
+      - vehicle
+      - safety
+      - recall
 
 modules:
   jira:globalPage:
