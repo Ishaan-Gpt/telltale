@@ -1,24 +1,14 @@
+# Demo script — 4:50, human presenter
 
-# docs/demo-script.md
-
-**Runtime: 4:50.** A human presenter delivers every spoken line. Use screen capture for the working product and brief presenter shots at the opening and close.
-
-> Before recording: replace every bracketed field with verified evidence from the installed build. Repository access was unavailable during drafting. The benchmark number, source quotes, installation steps, and live surfaces must be checked before recording.
-
-| Time | Shot and on-screen content | Exact spoken lines |
+| Time | On screen | Spoken |
 |---|---|---|
-| **0:00–0:10** | Presenter on camera. Title: **“Telltale: trace the evidence.”** Cut to the investigation view. | “When product evidence arrives out of order, a plausible answer can hide a bad timeline. Telltale helps us inspect the evidence behind it.” |
-| **0:10–0:30** | Show the Sonata lamp signal. Enlarge the two dated records establishing the discrepancy. By **0:30**, display **“Sonata lamp: one year early.”** | “Here’s the problem: this Sonata lamp appears a year early. These two records establish the mismatch. We’ll trace the dates, inspect the original evidence, and show exactly what supports the answer.” |
-| **0:30–0:55** | Open the real Jira work item. Keep its key, source link, relevant date, and quotation readable. Highlight the original text rather than a rewritten summary. | “This is the Jira work item for the investigation. The evidence says, ‘[SHORT_VERBATIM_QUOTE].’ Its date is [SOURCE_DATE]. This is the source text we need to preserve when explaining the discrepancy.” |
-| **0:55–1:20** | Open Rovo. Enter the question exactly as spoken. Show the actual response and its source reference. | “I’ll ask Rovo: ‘Why does the Sonata lamp appear a year early? Show the dated evidence and quote the source.’ Here is the returned answer. Its explanation is [SHORT_VERIFIED_EXPLANATION], supported by the source we just opened.” |
-| **1:20–1:45** | Show the actual `list-signals` result, then `get-signal-timeline`. Select the Sonata signal and enlarge its evidence JSON. | “The investigation uses list-signals to find the record and get-signal-timeline to inspect its history. Here is the actual JSON response. Read this quotation alongside the original: ‘[SHORT_VERBATIM_QUOTE].’ The wording matches.” |
-| **1:45–2:10** | Invoke `replay-as-of` with a visible cutoff. Show the returned historical view and the corresponding current view. | “Now I’ll replay the investigation as of [CUTOFF]. Watch the evidence included in this result. At that cutoff, the supported answer is [VERIFIED_HISTORICAL_ANSWER]. The current result is [VERIFIED_CURRENT_ANSWER]. These are the outputs for those two views.” |
-| **2:10–2:30** | Invoke `add-vehicle-line` through Rovo with the tested input. Show the returned result and resulting vehicle line. | “The Rovo action set also includes add-vehicle-line. I’m adding [DEMO_VEHICLE_LINE] with these inputs. Here is the returned result, and here is the resulting line in the live application.” |
-| **2:30–2:55** | Show the connected MCP client. Display its five tools, then run `get-signal-timeline` and expand the response. | “Here is the MCP integration. Its tools are list-signals, get-signal-timeline, replay-as-of, get-benchmark, and check-every-stage. I’ll run the timeline request here and show its returned evidence JSON. The quotation is visible in the response.” |
-| **2:55–3:25** | Show the tested crash procedure: processing begins, the controlled crash occurs, recovery runs, and reconciliation finishes. Keep input and recovered counts visible. Final overlay: **“This run: 0 lost · 0 doubled.”** Label any time compression. | “Now the crash test. We start the workload, trigger the controlled crash, and resume processing. The reconciliation checks for missing records and duplicates. This completed run reports zero lost and zero doubled. The underlying counts are visible here.” |
-| **3:25–3:45** | Invoke `get-benchmark`. Enlarge the returned number, unit, workload, and available run context. Overlay the same measured result. | “The benchmark reports [BENCHMARK_NUMBER] [BENCHMARK_UNIT] for [BENCHMARK_WORKLOAD]. This is the measured result from the build shown here. The workload and run context are visible alongside the number.” |
-| **3:45–4:05** | Invoke `check-every-stage`. Show the actual report, including any failures or limitations. | “Finally, I’ll run check-every-stage. The report shows [EXACT_STAGE_SUMMARY]. These are the checks completed by this run, with their individual results visible on screen.” |
-| **4:05–4:35** | Show the verified installation instructions at **[INSTALL_URL_OR_REPOSITORY_PATH]**. Demonstrate the actual prerequisite, installation action, configuration, and first successful invocation. Keep commands readable. | “To install, open [INSTALL_LOCATION]. First, [VERIFIED_PREREQUISITE_STEP]. Next, [VERIFIED_INSTALL_STEP]. Then, [VERIFIED_CONFIGURATION_STEP]. To confirm it works, run [VERIFIED_FIRST_ACTION]. This is the successful result you should see.” |
-| **4:35–4:50** | Return to the Sonata Jira work item, then the Rovo answer and matching evidence. End on the presenter with the project and installation links. | “We started with a Sonata lamp appearing a year early. We traced the records, inspected the historical view, and checked the answer against its source. That’s Telltale: an investigation you can follow.” |
-
-Before recording, confirm that the Sonata discrepancy is visible by **0:30**, all quotations match their sources exactly, the crash run supports both zero counts, and the benchmark overlay matches the returned number and unit. Replace any unimplemented shot with demonstrated behavior and revise its spoken claim accordingly.
+| 0:00-0:10 | Presenter, title | "Every recall started as a complaint somebody filed. Safety teams just can't see which complaints matter." |
+| 0:10-0:30 | Sonata signal, dates enlarged | "31 March 2016: nine drivers, seized engines, 2013 Sonata. Telltale lights. Hyundai's recall 17V226 came 365 days later." |
+| 0:30-1:10 | Telltale global page in Jira | "This is Telltale in Jira. Lit signals, already-recalled failures, and refused clusters with reasons. Nothing hidden." |
+| 1:10-1:50 | Open work item, evidence panel | "One work item per signal, exactly once. Verbatim driver quotes with ODI numbers, timeline, Part 573 clock." |
+| 1:50-2:30 | Replay Sonata to 1 Apr 2016 | "Replay any past date. Only complaints filed by then. Engine failure flagged, recall still a year away." |
+| 2:30-3:10 | Rovo agent question | Ask: "What is lit on the 2013 Sonata?" Answer quotes drivers word for word. "Same evidence, conversational." |
+| 3:10-3:40 | Check every stage self-test | "One button checks every pipeline stage and names the Forge component carrying it." |
+| 3:40-4:10 | Terminal npm test | "315 tests. Chaos audit kills the pipeline at four points: 0 lost, 0 doubled." |
+| 4:10-4:35 | Benchmark chart | "Held out: 102 lines, 81,844 complaints. 22% precision vs 7% for a plain counter, 10x fewer false alarms, median 10 months early." |
+| 4:35-4:50 | Presenter, install link on Devpost | "Install link is on our Devpost page. Telltale: the warning light for vehicle safety teams." |

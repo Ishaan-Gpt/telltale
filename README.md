@@ -163,9 +163,8 @@ npm run preview
 
 ## Deploy to Jira (Forge)
 
-Status: not deployed yet. The app id in `manifest.yml` is still the all-zeros placeholder, and
-there is no Marketplace listing or install link until the steps below are run with an Atlassian
-account. That is the one human step left.
+Status: registered and deployed to the development environment; install link is on the Devpost
+submission. Steps below reproduce the deploy from source.
 
 You need: an Atlassian account, an API token for it
 (https://id.atlassian.com/manage-profile/security/api-tokens), and a Jira Cloud site you can install
@@ -213,7 +212,7 @@ the install link here and on the landing page buttons in `site/index.html` (mark
 - Complaint text is messy and self-reported. The verifier and verbatim quotes exist so a human can
   judge fast, not so the machine can decide alone.
 - The Part 573 clock counts 5 business days and does not take out US federal holidays.
-- Not deployed yet, as noted above. No install link or demo video exists until that step is done.
+- Demo video and install link live on the Devpost submission.
 
 ## Team and license
 
